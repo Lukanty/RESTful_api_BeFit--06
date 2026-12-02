@@ -1,6 +1,7 @@
 using BeFitAPI.Data;
 using BeFitAPI.DTOs;
 using BeFitAPI.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -29,6 +30,7 @@ public class ExerciseTypesController(ApplicationDbContext context) : ControllerB
     }
 
     // POST: api/ExerciseTypes
+    [Authorize(Roles = "Administrator")]
     [HttpPost]
     public async Task<ActionResult<ShowExerciseType>> PostExerciseType(CreateExerciseType input)
     {
@@ -40,6 +42,7 @@ public class ExerciseTypesController(ApplicationDbContext context) : ControllerB
     }
 
     // PUT: api/ExerciseTypes/5
+    [Authorize(Roles = "Administrator")]
     [HttpPut("{id}")]
     public async Task<IActionResult> PutExerciseType(int id, CreateExerciseType input)
     {
@@ -55,6 +58,7 @@ public class ExerciseTypesController(ApplicationDbContext context) : ControllerB
     }
 
     // DELETE: api/ExerciseTypes/5
+    [Authorize(Roles = "Administrator")]
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeleteExerciseType(int id)
     {

@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using BeFitAPI.Data;
 using BeFitAPI.DTOs;
 using BeFitAPI.Models;
@@ -10,9 +11,11 @@ namespace BeFitAPI.Controllers;
 [ApiController]
 public class ExercisesController(ApplicationDbContext context) : ControllerBase
 {
-    // The exercises the controller works on, with their types - every query starts here.
-    private IQueryable<Exercise> Exercises => context.Exercises.Include(e => e.ExerciseType);
+     private string UserId => User.FindFirstValue(ClaimTypes.NameIdentifier)!;
 
+    // Only the exercises from the user's own sessions, with their types - every query starts here.
+    private IQueryable<Exercise> Exercises =>
+        context.Exercises.Include(e => e.ExerciseType).Where(e => e.Session!.CreatedById == UserId);
     // GET: api/Exercises?sessionId=5
     [HttpGet]
     public async Task<IEnumerable<ShowExercise>> GetExercises(int? sessionId)
@@ -85,10 +88,10 @@ public class ExercisesController(ApplicationDbContext context) : ControllerBase
         return NoContent();
     }
 
-    // The session and the exercise type must exist - otherwise 400 in the same format as the validation errors.
+     // The session must be the user's own one, and the exercise type must exist.
     private async Task<ActionResult?> CheckReferencesAsync(CreateExercise input)
     {
-        if (!await context.Sessions.AnyAsync(s => s.Id == input.SessionId))
+        if (!await context.Sessions.AnyAsync(s => s.Id == input.SessionId && s.CreatedById == UserId))
         {
             ModelState.AddModelError(nameof(input.SessionId), "Nie ma takiej sesji.");
         }

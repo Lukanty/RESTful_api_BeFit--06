@@ -1,4 +1,5 @@
 namespace BeFitAPI.Models;
+using Microsoft.AspNetCore.Identity;
 
 public class Session
 {
@@ -7,4 +8,7 @@ public class Session
     public DateTime End { get; set; }
 
     public List<Exercise> Exercises { get; set; } = [];
+
+    public string? CreatedById { get; set; }
+    public IdentityUser? CreatedBy { get; set; }
 }

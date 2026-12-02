@@ -1,3 +1,4 @@
+using System.Security.Claims;
 using BeFitAPI.Data;
 using BeFitAPI.DTOs;
 using Microsoft.AspNetCore.Mvc;
@@ -17,10 +18,10 @@ public class StatsController(ApplicationDbContext context) : ControllerBase
         {
             return BadRequest("Okres musi wynosić od 1 do 52 tygodni.");
         }
-
+var userId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
         var since = DateTime.Today.AddDays(-7 * weeks);
         return await context.Exercises
-            .Where(e => e.Session!.Start >= since)
+            .Where(e => e.Session!.CreatedById == userId && e.Session.Start >= since)
             .GroupBy(e => e.ExerciseType!.Name)
             .Select(g => new ShowStats
             {

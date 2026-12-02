@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BeFitAPI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2c42c5c5588b92f956d411a02cd67febf7457a2d")]
 [assembly: System.Reflection.AssemblyProductAttribute("BeFitAPI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BeFitAPI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

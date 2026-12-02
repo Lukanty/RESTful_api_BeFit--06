@@ -1,11 +1,25 @@
 @host = http://localhost:5215
 
+@token = {{login.response.body.$.token}}
+
+### Log in as Anna - send it first, the other requests take the token from its response
+# @name login
+POST {{host}}/api/Users/BearerToken
+Content-Type: application/json
+
+{
+  "email": "anna@befit.pl",
+  "password": "Haslo123!"
+}
+
 ### Exercise types
 GET {{host}}/api/ExerciseTypes
+Authorization: Bearer {{token}}
 
 ### Add an exercise type
 POST {{host}}/api/ExerciseTypes
 Content-Type: application/json
+Authorization: Bearer {{token}}
 
 {
   "name": "Wykroki"
@@ -13,9 +27,12 @@ Content-Type: application/json
 
 ### The newest sessions
 GET {{host}}/api/Sessions
+Authorization: Bearer {{token}}
 
 ### The exercises of a session
 GET {{host}}/api/Exercises?sessionId=1000
+Authorization: Bearer {{token}}
 
 ### Statistics of the last 4 weeks
 GET {{host}}/api/Stats?weeks=4
+Authorization: Bearer {{token}}

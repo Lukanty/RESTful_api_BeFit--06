@@ -22,6 +22,12 @@ public class UsersController(UserManager<IdentityUser> userManager, JwtService j
         {
             return BadRequest(result.Errors);
         }
+        
+        if (userManager.Users.Count() == 1)
+        {
+        await userManager.AddToRoleAsync(user, "Administrator");
+        }
+
 
         return Created("", new ShowUser(user.Id, input.Email, await userManager.GetRolesAsync(user)));
     }

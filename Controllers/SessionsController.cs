@@ -3,6 +3,7 @@ using BeFitAPI.DTOs;
 using BeFitAPI.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Security.Claims;
 
 namespace BeFitAPI.Controllers;
 
@@ -11,7 +12,10 @@ namespace BeFitAPI.Controllers;
 public class SessionsController(ApplicationDbContext context) : ControllerBase
 {
     // The sessions the controller works on - every query starts here.
-    private IQueryable<Session> Sessions => context.Sessions;
+    private string UserId => User.FindFirstValue(ClaimTypes.NameIdentifier)!;
+
+    // Only the user's own sessions - every query starts here, so somebody else's session "doesn't exist" (404).
+    private IQueryable<Session> Sessions => context.Sessions.Where(s => s.CreatedById == UserId);
 
     // GET: api/Sessions
     [HttpGet]
@@ -35,7 +39,7 @@ public class SessionsController(ApplicationDbContext context) : ControllerBase
     [HttpPost]
     public async Task<ActionResult<ShowSession>> PostSession(CreateSession input)
     {
-        var session = new Session { Start = input.Start!.Value, End = input.End!.Value };
+        var session = new Session { Start = input.Start!.Value, End = input.End!.Value, CreatedById = UserId };
         context.Sessions.Add(session);
         await context.SaveChangesAsync();
 
